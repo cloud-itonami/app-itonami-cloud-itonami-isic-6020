@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-602-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6020",
+  "ontologySha256": "1d52430ee9c391e8d98f2e6e75c3cd102dc2a88bbb572f42cd9aa5a612519c16",
+  "ontologyMetadataSha256": "03d1b91748fa812710a72fa9cc81d7413a81e6d75e5842483154620a616f7d22",
+  "sdkTreeSha256": "0ae2ad81cf467a0ecb06812062e062e074d3d6bcb75b92e66579f0daa1087bdb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fcfb40e167e9e95574366ca4d814b3dba0632f814574d6e7929070acfe6ee74b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b58f5aaf047169e8a7f4278fc9c50ba469b3b65db7554ed5bfdfc3a33fafd8ee"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e6c2a099b5dbc43f882733bf1aa915e8b73c22e3dbb06d2a69634c4637c51c64"
+    },
+    {
+      "path": "sdk/ontology/actions/approveTransmissionEquipmentInspection.ts",
+      "sha256": "eca973f3ba57f3e86ce696827a9b306b738c28d3e42443066980d47c30ff9757"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyCriticalInspection.ts",
+      "sha256": "0da237fa5d32f87cabed18b1258eda7244ae6ab53fe0957c8343572191be453d"
+    },
+    {
+      "path": "sdk/ontology/actions/issueAdvertisingInvoice.ts",
+      "sha256": "143f74ff46fafb13da82b6cd71a5033dd2280a7cddb347ae67eec3ddffaec2c6"
+    },
+    {
+      "path": "sdk/ontology/actions/renewBroadcastLicense.ts",
+      "sha256": "a5349d896ae5885965fa5fcb47b52aa974eb1c322d7103017ebf3be90b245781"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleProgramSlot.ts",
+      "sha256": "acc0bdd98445512dcde81c9d8aeb56367473e105c24f21116d01d242e5450453"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7df9400936a2fcd84cd1a155046e05da72f703cc1dc90947cec544a9e4678c74"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7a0f52a873a82321afc8c03ab16df0bd6fd6c7af335942b14d887bd30ddaafc0"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvertisingBillingRecord.ts",
+      "sha256": "8496f74b1f1c4ed5d1335c10e1b4eb288c4e20754e962c5057d8f2e3ba4f278c"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastLicenseGovernor.ts",
+      "sha256": "2014fa67cb98ce5d272a1a66cc029eafed2be2cec7ed3afe0b1d032c29599fff"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastLicenseScope.ts",
+      "sha256": "a024ca87ae41892a2e890b3116a7300b00a5fd1b0ab2a0217249e64217b6844a"
+    },
+    {
+      "path": "sdk/ontology/objects/ProgramSchedule.ts",
+      "sha256": "f0614a4564610034e42837f375686bd8489a88b0a528644b95fa9479178153eb"
+    },
+    {
+      "path": "sdk/ontology/objects/RoboticsInspectionReport.ts",
+      "sha256": "16cd2afb7a880a81808e6b716dfd8baa1ab058a5ad15ac9a26d5f6c5f58d7714"
+    },
+    {
+      "path": "sdk/ontology/objects/TransmissionEquipment.ts",
+      "sha256": "5285702fc67d6ed87aef44b9d84d95ff006049797e499dc5a239134bc481199a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
