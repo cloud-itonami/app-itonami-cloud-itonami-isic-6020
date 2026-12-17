@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProgramSchedule } from './ProgramSchedule.js';
+import type { Isic6020ConceptNode } from './Isic6020ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvertisingBillingRecord {
+export namespace Isic6020CrosswalkEdge {
   export type PropertyKeys =
-    | 'advertiserName'
-    | 'billingAmount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currency'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invoiceDate'
-    | 'isPaid'
-    | 'slotDurationSeconds'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentProgramSchedule: $SingleLinkAccessor<ProgramSchedule>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6020ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvertiserName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advertiserName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BillingAmount'
+     *   display name: 'ConceptNodeId'
      */
-    readonly billingAmount: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,21 +58,15 @@ export namespace AdvertisingBillingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Currency'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currency: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace AdvertisingBillingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceDate'
+     *   display name: 'MappingRelation'
      */
-    readonly invoiceDate: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPaid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPaid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotDurationSeconds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotDurationSeconds: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace AdvertisingBillingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvertisingBillingRecord, AdvertisingBillingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6020CrosswalkEdge, Isic6020CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvertisingBillingRecord.Props = keyof AdvertisingBillingRecord.Props,
-  > = $Osdk.Instance<AdvertisingBillingRecord, OPTIONS, K>;
+    K extends keyof Isic6020CrosswalkEdge.Props = keyof Isic6020CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6020CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvertisingBillingRecord.Props = keyof AdvertisingBillingRecord.Props,
+    K extends keyof Isic6020CrosswalkEdge.Props = keyof Isic6020CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvertisingBillingRecord extends $ObjectTypeDefinition {
+export interface Isic6020CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvertisingBillingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6020CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvertisingBillingRecord.ObjectSet;
-    props: AdvertisingBillingRecord.Props;
-    linksType: AdvertisingBillingRecord.Links;
-    strictProps: AdvertisingBillingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AdvertisingBillingRecord';
-    description: 'A billing record for advertising slots sold against a program schedule, tracking revenue and compliance.';
-    displayName: 'Advertising Billing Record';
+    objectSet: Isic6020CrosswalkEdge.ObjectSet;
+    props: Isic6020CrosswalkEdge.Props;
+    linksType: Isic6020CrosswalkEdge.Links;
+    strictProps: Isic6020CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6020CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6020 concepts to external registries.';
+    displayName: 'ISIC-6020 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface AdvertisingBillingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProgramSchedule: $ObjectMetadata.Link<ProgramSchedule, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6020ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvertiserName'
+       *   display name: 'CanonicalTargetId'
        */
-      advertiserName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BillingAmount'
+       *   display name: 'ConceptNodeId'
        */
-      billingAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,21 +193,15 @@ export interface AdvertisingBillingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Currency'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currency: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface AdvertisingBillingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceDate'
+       *   display name: 'MappingRelation'
        */
-      invoiceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPaid'
+       *   display name: 'OntologyVerificationState'
        */
-      isPaid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotDurationSeconds'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface AdvertisingBillingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvertisingBillingRecord';
+    rid: 'ri.Isic6020CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvertisingBillingRecord = {
+export const Isic6020CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdvertisingBillingRecord',
+  apiName: 'Isic6020CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvertisingBillingRecord',
+    rid: 'ri.Isic6020CrosswalkEdge',
   },
-} satisfies AdvertisingBillingRecord & { internalDoNotUseMetadata: { rid: string } } as AdvertisingBillingRecord;
+} satisfies Isic6020CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6020CrosswalkEdge;
