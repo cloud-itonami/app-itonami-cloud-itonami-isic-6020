@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvertisingBillingRecord } from './AdvertisingBillingRecord.js';
+import type { Isic6020SchemeEntry } from './Isic6020SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProgramSchedule {
+export namespace Isic6020Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMinutes'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublicInterest'
-    | 'programCategory'
-    | 'programTitle'
-    | 'scheduledEnd'
-    | 'scheduledStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly billingRecords: AdvertisingBillingRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6020SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace ProgramSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +70,39 @@ export namespace ProgramSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublicInterest'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublicInterest: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramCategory'
+     *   display name: 'ReceiptId'
      */
-    readonly programCategory: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProgramTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly programTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'RootCid'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ProgramSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProgramSchedule, ProgramSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6020Receipt, Isic6020Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgramSchedule.Props = keyof ProgramSchedule.Props,
-  > = $Osdk.Instance<ProgramSchedule, OPTIONS, K>;
+    K extends keyof Isic6020Receipt.Props = keyof Isic6020Receipt.Props,
+  > = $Osdk.Instance<Isic6020Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgramSchedule.Props = keyof ProgramSchedule.Props,
+    K extends keyof Isic6020Receipt.Props = keyof Isic6020Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProgramSchedule extends $ObjectTypeDefinition {
+export interface Isic6020Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProgramSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6020Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProgramSchedule.ObjectSet;
-    props: ProgramSchedule.Props;
-    linksType: ProgramSchedule.Links;
-    strictProps: ProgramSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProgramSchedule';
-    description: "A scheduled television program entry within the station's broadcast timeline, linked to license scope and advertising billing.";
-    displayName: 'Program Schedule';
+    objectSet: Isic6020Receipt.ObjectSet;
+    props: Isic6020Receipt.Props;
+    linksType: Isic6020Receipt.Links;
+    strictProps: Isic6020Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6020Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6020.';
+    displayName: 'ISIC-6020 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ProgramSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      billingRecords: $ObjectMetadata.Link<AdvertisingBillingRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6020SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface ProgramSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface ProgramSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublicInterest'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublicInterest: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramCategory'
+       *   display name: 'ReceiptId'
        */
-      programCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      programTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'RootCid'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ProgramSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProgramSchedule';
+    rid: 'ri.Isic6020Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProgramSchedule = {
+export const Isic6020Receipt = {
   type: 'object',
-  apiName: 'ProgramSchedule',
+  apiName: 'Isic6020Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProgramSchedule',
+    rid: 'ri.Isic6020Receipt',
   },
-} satisfies ProgramSchedule & { internalDoNotUseMetadata: { rid: string } } as ProgramSchedule;
+} satisfies Isic6020Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6020Receipt;
